@@ -1,0 +1,89 @@
+# JackFredLib
+
+A small modular library I use for my mods, though you're free to use yourself.
+
+## Base
+
+Common classes and utilities for other mods. Contains a memoizer and a success/failiure/pass state holder for Fabric events. Used by most other modules, and for Where Is It and Chest Tracker's APIs.
+
+## Colour
+
+Utilities and builders for working with colours and gradients, as well as a predefined set of both. Used for [Where Is It's highlight colours](https://github.com/JackFred2/WhereIsIt/blob/68b39fe7e3ce801e5743db1084b79de79af64bf6/src/client/java/red/jackf/whereisit/client/render/CurrentGradientHolder.java#L31).
+
+## Lying
+
+Packet manipulation for sending fake data to the client - currently, this involves entities. Used for [Where Is It's server-side rendering](https://github.com/JackFred2/WhereIsIt/blob/68b39fe7e3ce801e5743db1084b79de79af64bf6/src/main/java/red/jackf/whereisit/serverside/ServerSideRenderer.java) for vanilla clients.
+
+Requires **Base** & **Colour**.
+
+## Extra Command Source Data
+
+Allows attaching additional data to command source stacks (the 'metadata' for the command, such as position, rotation, dimension, calling entity, etc). This also allows for repeatable arguments, which is used in [Where Is It's command](https://github.com/JackFred2/WhereIsIt/blob/68b39fe7e3ce801e5743db1084b79de79af64bf6/src/main/java/red/jackf/whereisit/command/WhereIsCommand.java).
+
+## Toasts
+
+Helper utilities for creating 'toasts' at the top right of the screen on the client. Used in [Where Is It](https://github.com/JackFred2/WhereIsIt/blob/68b39fe7e3ce801e5743db1084b79de79af64bf6/src/client/java/red/jackf/whereisit/client/WhereIsItClient.java#L117) to tell the player if the mod isn't on the server.
+
+Requires **Base**.
+
+# Built Setup (Gradle)
+
+JackFredLib requires Fabric API, and is designed to be bundled with your mod.
+
+In your `repositories` block:
+
+```kotlin
+// Kotlin (build.gradle.kts)
+maven {
+    name = "JackFredMaven"
+    url = uri("https://maven.jackf.red/releases/")
+    content {
+        includeGroupAndSubgroups("red.jackf")
+    }
+}
+```
+
+```groovy
+// Groovy (build.gradle)
+maven {
+    name "JackFredMaven"
+    url "https://maven.jackf.red/releases/"
+    content {
+        includeGroupAndSubgroups "red.jackf"
+    }
+}
+```
+
+In your `dependencies`:
+
+```kotlin
+// Kotlin (build.gradle.kts)
+// replace 'modImplementation' with 'modApi' if you are exposing any parts as part of /your own/ API.
+
+// using the whole library
+include(modImplementation("red.jackf.jackfredlib:jackfredlib:${properties["jackfredlib_version"]}")!!)
+
+// using certain modules
+include(modImplementation("red.jackf.jackfredlib:jackfredlib-base:${properties["jackfredlib_base_version"]}")!!)
+include(modImplementation("red.jackf.jackfredlib:jackfredlib-colour:${properties["jackfredlib_colour_version"]}")!!)
+include(modImplementation("red.jackf.jackfredlib:jackfredlib-toasts:${properties["jackfredlib_toasts_version"]}")!!)
+```
+
+```groovy
+// Groovy (build.gradle)
+// replace 'modImplementation' with 'modApi' if you are exposing any parts as part of /your own/ API.
+
+// using the whole library
+include(modImplementation("red.jackf.jackfredlib:jackfredlib:${rootProject.jackfredlib_version}"))
+
+// using certain modules
+include(modImplementation("red.jackf.jackfredlib:jackfredlib-base:${rootProject.jackfredlib_base_version}"))
+include(modImplementation("red.jackf.jackfredlib:jackfredlib-colour:${rootProject.jackfredlib_colour_version}"))
+include(modImplementation("red.jackf.jackfredlib:jackfredlib-toasts:${rootProject.jackfredlib_toasts_version}"))
+```
+
+# Usage
+
+All modules have sources which should be attached when downloading; alternatively [view the JavaDoc](https://maven.jackf.red/javadoc/releases/red/jackf/jackfredlib/jackfredlib/latest).
+
+Per-module wiki pages will be made eventually™, or upon someone requesting it.
