@@ -10,6 +10,10 @@ Common classes and utilities for other mods. Contains a memoizer and a success/f
 
 Utilities and builders for working with colours and gradients, as well as a predefined set of both. Used for [Where Is It's highlight colours](https://github.com/JackFred2/WhereIsIt/blob/68b39fe7e3ce801e5743db1084b79de79af64bf6/src/client/java/red/jackf/whereisit/client/render/CurrentGradientHolder.java#L31).
 
+## GPS
+
+Module designed for client mods to figure out where they are when connected to a server. Used for Chest Tracker to generate a [unique id per connection](https://github.com/JackFred2/ChestTracker/blob/1.20.2/src/client/java/red/jackf/chesttracker/ChestTracker.java#L78-L86), as well as [more precise location finding in Hypixel](https://github.com/JackFred2/ChestTracker/blob/1.20.2/src/client/java/red/jackf/chesttracker/compat/servers/hypixel/HypixelProvider.java#L71).
+
 ## Lying
 
 Packet manipulation for sending fake data to the client - currently, this involves entities. Used for [Where Is It's server-side rendering](https://github.com/JackFred2/WhereIsIt/blob/68b39fe7e3ce801e5743db1084b79de79af64bf6/src/main/java/red/jackf/whereisit/serverside/ServerSideRenderer.java) for vanilla clients.
