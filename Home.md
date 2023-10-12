@@ -2,6 +2,10 @@
 
 A small modular library I use for my mods, though you're free to use yourself.
 
+## All
+
+Contains all modules, and [Mixin Extras](https://github.com/LlamaLad7/MixinExtras).
+
 ## Base
 
 Common classes and utilities for other mods. Contains a memoizer and a success/failiure/pass state holder for Fabric events. Used by most other modules, and for Where Is It and Chest Tracker's APIs.
@@ -18,11 +22,13 @@ Module designed for client mods to figure out where they are when connected to a
 
 Packet manipulation for sending fake data to the client - currently, this involves entities. Used for [Where Is It's server-side rendering](https://github.com/JackFred2/WhereIsIt/blob/68b39fe7e3ce801e5743db1084b79de79af64bf6/src/main/java/red/jackf/whereisit/serverside/ServerSideRenderer.java) for vanilla clients.
 
-Requires **Base** & **Colour**.
+Requires **Base**, **Colour**, and [MixinExtras](https://github.com/LlamaLad7/MixinExtras).
 
 ## Extra Command Source Data
 
 Allows attaching additional data to command source stacks (the 'metadata' for the command, such as position, rotation, dimension, calling entity, etc). This also allows for repeatable arguments, which is used in [Where Is It's command](https://github.com/JackFred2/WhereIsIt/blob/68b39fe7e3ce801e5743db1084b79de79af64bf6/src/main/java/red/jackf/whereisit/command/WhereIsCommand.java).
+
+Requires [MixinExtras](https://github.com/LlamaLad7/MixinExtras)
 
 ## Toasts
 
@@ -32,7 +38,7 @@ Requires **Base**.
 
 # Built Setup (Gradle)
 
-JackFredLib requires Fabric API, and is designed to be bundled with your mod.
+JackFredLib requires Fabric API, and is designed to be bundled with your mod, either as a complete package or as part of your modules.
 
 In your `repositories` block:
 
@@ -64,10 +70,11 @@ In your `dependencies`:
 // Kotlin (build.gradle.kts)
 // replace 'modImplementation' with 'modApi' if you are exposing any parts as part of /your own/ API.
 
-// using the whole library
+// using the whole library.
 include(modImplementation("red.jackf.jackfredlib:jackfredlib:${properties["jackfredlib_version"]}")!!)
 
 // using certain modules
+// make sure to grab other modules and/or mixin extras if needed.
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-base:${properties["jackfredlib_base_version"]}")!!)
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-colour:${properties["jackfredlib_colour_version"]}")!!)
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-toasts:${properties["jackfredlib_toasts_version"]}")!!)
@@ -81,6 +88,7 @@ include(modImplementation("red.jackf.jackfredlib:jackfredlib-toasts:${properties
 include(modImplementation("red.jackf.jackfredlib:jackfredlib:${rootProject.jackfredlib_version}"))
 
 // using certain modules
+// make sure to grab other modules and/or mixin extras if needed.
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-base:${rootProject.jackfredlib_base_version}"))
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-colour:${rootProject.jackfredlib_colour_version}"))
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-toasts:${rootProject.jackfredlib_toasts_version}"))
