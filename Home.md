@@ -70,10 +70,10 @@ In your `dependencies`:
 // Kotlin (build.gradle.kts)
 // replace 'modImplementation' with 'modApi' if you are exposing any parts as part of /your own/ API.
 
-// using the whole library.
+// using the whole library. bundles mixin extras automagically
 include(modImplementation("red.jackf.jackfredlib:jackfredlib:${properties["jackfredlib_version"]}")!!)
 
-// using certain modules
+// using certain modules. doesn't bundle mixin extras
 // make sure to grab other modules and/or mixin extras if needed.
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-base:${properties["jackfredlib_base_version"]}")!!)
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-colour:${properties["jackfredlib_colour_version"]}")!!)
@@ -84,10 +84,10 @@ include(modImplementation("red.jackf.jackfredlib:jackfredlib-toasts:${properties
 // Groovy (build.gradle)
 // replace 'modImplementation' with 'modApi' if you are exposing any parts as part of /your own/ API.
 
-// using the whole library
+// using the whole library. bundles mixin extras automagically
 include(modImplementation("red.jackf.jackfredlib:jackfredlib:${rootProject.jackfredlib_version}"))
 
-// using certain modules
+// using certain modules. doesn't bundle mixin extras
 // make sure to grab other modules and/or mixin extras if needed.
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-base:${rootProject.jackfredlib_base_version}"))
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-colour:${rootProject.jackfredlib_colour_version}"))
