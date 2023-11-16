@@ -12,7 +12,7 @@ A small JiJ-able config library I use for server-sided mods, such as [Lenient De
 
 ## Base
 
-Common classes and utilities for other mods. Contains a memoizer and a success/failiure/pass state holder for Fabric events. Used by most other modules, and for Where Is It and Chest Tracker's APIs.
+Common classes and utilities for other mods. Contains a memoizer, ephemeral value holder for mixins and a success/failiure/pass state holder for Fabric events. Used by most other modules, and for Where Is It and Chest Tracker's APIs, and Lenient Death internally.
 
 ## Colour
 
