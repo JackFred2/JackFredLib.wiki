@@ -24,7 +24,7 @@ Module designed for client mods to figure out where they are when connected to a
 
 ## Lying
 
-Packet manipulation for sending fake data to the client - currently, this involves entities. Used for:
+Packet manipulation for sending fake data to the client - currently, this includes fake entities and outlines. Used for:
   - [Where Is It's server-side rendering](https://github.com/JackFred2/WhereIsIt/blob/68b39fe7e3ce801e5743db1084b79de79af64bf6/src/main/java/red/jackf/whereisit/serverside/ServerSideRenderer.java) for vanilla clients.
   - [Lenient Death's Item Glows](https://github.com/JackFred2/LenientDeath/blob/1.20.2/src/main/java/red/jackf/lenientdeath/ItemGlow.java)
   - Eye Spy's [rangefinder](https://github.com/JackFred2/EyeSpy/blob/1.20.2/src/main/java/red/jackf/eyespy/rangefinding/RangefindLie.java) and [pings](https://github.com/JackFred2/EyeSpy/blob/1.20.2/src/main/java/red/jackf/eyespy/ping/lies/LieManager.java).
