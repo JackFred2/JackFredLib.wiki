@@ -6,6 +6,10 @@ A small modular library I use for my mods, though you're free to use yourself.
 
 Contains all modules, and [Mixin Extras](https://github.com/LlamaLad7/MixinExtras).
 
+## Config
+
+A small JiJ-able config library I use for server-sided mods, such as [Lenient Death](https://github.com/JackFred2/LenientDeath) and [Eye Spy](https://github.com/JackFred2/EyeSpy).
+
 ## Base
 
 Common classes and utilities for other mods. Contains a memoizer and a success/failiure/pass state holder for Fabric events. Used by most other modules, and for Where Is It and Chest Tracker's APIs.
@@ -20,7 +24,10 @@ Module designed for client mods to figure out where they are when connected to a
 
 ## Lying
 
-Packet manipulation for sending fake data to the client - currently, this involves entities. Used for [Where Is It's server-side rendering](https://github.com/JackFred2/WhereIsIt/blob/68b39fe7e3ce801e5743db1084b79de79af64bf6/src/main/java/red/jackf/whereisit/serverside/ServerSideRenderer.java) for vanilla clients.
+Packet manipulation for sending fake data to the client - currently, this involves entities. Used for:
+  - [Where Is It's server-side rendering](https://github.com/JackFred2/WhereIsIt/blob/68b39fe7e3ce801e5743db1084b79de79af64bf6/src/main/java/red/jackf/whereisit/serverside/ServerSideRenderer.java) for vanilla clients.
+  - [Lenient Death's Item Glows](https://github.com/JackFred2/LenientDeath/blob/1.20.2/src/main/java/red/jackf/lenientdeath/ItemGlow.java)
+  - Eye Spy's [rangefinder](https://github.com/JackFred2/EyeSpy/blob/1.20.2/src/main/java/red/jackf/eyespy/rangefinding/RangefindLie.java) and [pings](https://github.com/JackFred2/EyeSpy/blob/1.20.2/src/main/java/red/jackf/eyespy/ping/lies/LieManager.java).
 
 Requires **Base**, **Colour**, and [MixinExtras](https://github.com/LlamaLad7/MixinExtras).
 
