@@ -4,7 +4,9 @@ A small modular library I use for my mods, though you're free to use yourself.
 
 ## All
 
-Contains all modules, and [Mixin Extras](https://github.com/LlamaLad7/MixinExtras).
+Contains all modules. Before 0.8.0, also includes [Mixin Extras](https://github.com/LlamaLad7/MixinExtras).
+
+If a module requires mixin extras, you should either bundle it yourself or add a `depends` clause in your `fabric.mod.json` for `"fabricloader": >= 0.15.0`.
 
 ## Config
 
