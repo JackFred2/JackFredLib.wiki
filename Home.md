@@ -6,8 +6,6 @@ A small modular library I use for my mods, though you're free to use yourself.
 
 Contains all modules. Before 0.8.0, also includes [Mixin Extras](https://github.com/LlamaLad7/MixinExtras).
 
-If a module requires mixin extras, you should either bundle it yourself or add a `depends` clause in your `fabric.mod.json` for `"fabricloader": >= 0.15.0`.
-
 ## Config
 
 A small JiJ-able config library I use for server-sided mods, such as [Lenient Death](https://github.com/JackFred2/LenientDeath) and [Eye Spy](https://github.com/JackFred2/EyeSpy).
@@ -79,11 +77,11 @@ In your `dependencies`:
 // Kotlin (build.gradle.kts)
 // replace 'modImplementation' with 'modApi' if you are exposing any parts as part of /your own/ API.
 
-// using the whole library. bundles mixin extras automagically
+// using the whole library
 include(modImplementation("red.jackf.jackfredlib:jackfredlib:${properties["jackfredlib_version"]}")!!)
 
-// using certain modules. doesn't bundle mixin extras
-// make sure to grab other modules and/or mixin extras if needed.
+// using certain modules
+// make sure to grab other modules if needed
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-base:${properties["jackfredlib_base_version"]}")!!)
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-colour:${properties["jackfredlib_colour_version"]}")!!)
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-toasts:${properties["jackfredlib_toasts_version"]}")!!)
@@ -93,11 +91,11 @@ include(modImplementation("red.jackf.jackfredlib:jackfredlib-toasts:${properties
 // Groovy (build.gradle)
 // replace 'modImplementation' with 'modApi' if you are exposing any parts as part of /your own/ API.
 
-// using the whole library. bundles mixin extras automagically
+// using the whole library
 include(modImplementation("red.jackf.jackfredlib:jackfredlib:${rootProject.jackfredlib_version}"))
 
-// using certain modules. doesn't bundle mixin extras
-// make sure to grab other modules and/or mixin extras if needed.
+// using certain modules
+// make sure to grab other modules if needed
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-base:${rootProject.jackfredlib_base_version}"))
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-colour:${rootProject.jackfredlib_colour_version}"))
 include(modImplementation("red.jackf.jackfredlib:jackfredlib-toasts:${rootProject.jackfredlib_toasts_version}"))
